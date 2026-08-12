@@ -3,6 +3,7 @@ import './App.css'
 
 function App() {
   // Estado para los inputs
+  //Hola
   const [expenses, setExpenses] = useState<number | string>(1500)
   const [profit, setProfit] = useState<number | string>(2000)
   const [days, setDays] = useState<number | string>(20)
@@ -21,9 +22,9 @@ function App() {
   // Lógica de Negocio
   const totalNeeded = numExpenses + numProfit
   const monthlyHours = numDays * numHoursPerDay
-  
+
   // Tarifa Hora = (Ingresos Necesarios / Horas Facturables) * (1 + Margen Impuestos/100)
-  const hourlyRate = monthlyHours > 0 
+  const hourlyRate = monthlyHours > 0
     ? (totalNeeded / monthlyHours) * (1 + numTaxMargin / 100)
     : 0
 
@@ -31,7 +32,7 @@ function App() {
   const projectPrice = hourlyRate * numProjectHours
 
   // Formateador de moneda EUR
-  const formatEUR = (value: number) => 
+  const formatEUR = (value: number) =>
     new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(value)
 
   // Texto para el "Presupuesto Rápido"
@@ -64,11 +65,11 @@ Generado con Calculadora de Precio/Hora`
             <label>Gastos Mensuales (€)</label>
             <div className="input-wrapper">
               <span className="input-icon">💰</span>
-              <input 
-                type="number" 
+              <input
+                type="number"
                 value={expenses}
                 onChange={(e) => setExpenses(e.target.value)}
-                placeholder="Gastos fijos y variables" 
+                placeholder="Gastos fijos y variables"
               />
             </div>
           </div>
@@ -77,11 +78,11 @@ Generado con Calculadora de Precio/Hora`
             <label>Ganancia neta deseada (€)</label>
             <div className="input-wrapper">
               <span className="input-icon">📈</span>
-              <input 
-                type="number" 
+              <input
+                type="number"
                 value={profit}
                 onChange={(e) => setProfit(e.target.value)}
-                placeholder="Lo que quieres ahorrar/invertir" 
+                placeholder="Lo que quieres ahorrar/invertir"
               />
             </div>
           </div>
@@ -91,11 +92,11 @@ Generado con Calculadora de Precio/Hora`
               <label>Días laborales / mes</label>
               <div className="input-wrapper">
                 <span className="input-icon">🗓️</span>
-                <input 
-                  type="number" 
+                <input
+                  type="number"
                   value={days}
                   onChange={(e) => setDays(e.target.value)}
-                  placeholder="Ej: 20" 
+                  placeholder="Ej: 20"
                 />
               </div>
             </div>
@@ -103,11 +104,11 @@ Generado con Calculadora de Precio/Hora`
               <label>Horas reales / día</label>
               <div className="input-wrapper">
                 <span className="input-icon">⏱️</span>
-                <input 
-                  type="number" 
+                <input
+                  type="number"
                   value={hoursPerDay}
                   onChange={(e) => setHoursPerDay(e.target.value)}
-                  placeholder="Ej: 6" 
+                  placeholder="Ej: 6"
                 />
               </div>
             </div>
@@ -117,11 +118,11 @@ Generado con Calculadora de Precio/Hora`
             <label>Margen para impuestos (%)</label>
             <div className="input-wrapper">
               <span className="input-icon">🏦</span>
-              <input 
-                type="number" 
+              <input
+                type="number"
                 value={taxMargin}
                 onChange={(e) => setTaxMargin(e.target.value)}
-                placeholder="IVA, IRPF, autónomos..." 
+                placeholder="IVA, IRPF, autónomos..."
               />
             </div>
           </div>
@@ -130,11 +131,11 @@ Generado con Calculadora de Precio/Hora`
             <label>Horas estimadas del proyecto</label>
             <div className="input-wrapper">
               <span className="input-icon">📂</span>
-              <input 
-                type="number" 
+              <input
+                type="number"
                 value={projectHours}
                 onChange={(e) => setProjectHours(e.target.value)}
-                placeholder="Para el presupuesto rápido" 
+                placeholder="Para el presupuesto rápido"
               />
             </div>
           </div>
@@ -162,7 +163,7 @@ Generado con Calculadora de Precio/Hora`
             <label style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.8rem', textTransform: 'uppercase' }}>
               Presupuesto Rápido
             </label>
-            <textarea 
+            <textarea
               value={quickQuote}
               readOnly
               style={{
@@ -183,7 +184,7 @@ Generado con Calculadora de Precio/Hora`
             />
           </div>
 
-          <button 
+          <button
             onClick={handleCopy}
             style={{
               marginTop: '1.5rem',
